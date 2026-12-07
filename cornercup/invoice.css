@@ -106,7 +106,7 @@
 }
 
 .invoice-date input {
-  width: 7em;
+  width: 10em;
   text-align: center;
 }
 
@@ -172,6 +172,25 @@
 .col-amount {
   width: 20%;
   border-left: 1px solid #1F497C;
+}
+
+/* Add Row / Clear buttons and the error message under the table */
+
+.invoice-actions {
+  display: flex;
+  gap: 10px;
+  padding: 14px 40px 0;
+}
+
+.invoice .message {
+  margin: 8px 40px 0;
+  font-size: 0.9rem;
+}
+
+/* Red outline on any field that isn't a valid number */
+.invoice input.invalid {
+  border-color: #b00020;
+  background-color: #fdecee;
 }
 
 /* Totals line up under the Amount column */
@@ -250,6 +269,7 @@
 
   .invoice-meta,
   .parties,
+  .invoice-actions,
   .invoice-notes {
     padding-left: 16px;
     padding-right: 16px;
@@ -272,6 +292,10 @@
 
   .items td:first-child {
     padding-left: 6px;
+  }
+
+  .invoice .message {
+    margin: 8px 16px 0;
   }
 
   .col-amount,
