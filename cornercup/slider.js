@@ -1,6 +1,7 @@
-const slides = document.getElementsByClassName("slide");
+// slides and counter are now selected with jQuery inside showSlide()
+// const slides = document.getElementsByClassName("slide");
 const thumbs = document.getElementsByClassName("thumb");
-const counter = document.getElementById("counter");
+// const counter = document.getElementById("counter");
 const playBtn = document.getElementById("playBtn");
 
 let slideIndex = 0;
@@ -8,23 +9,36 @@ let timer = null;
 let playing = true;
 
 function showSlide(n) {
+  let $slides = $(".slide");
+  let $thumbs = $(".thumb");
+  let $counter = $("#counter");
+
   // Wrap around so "next" on the last slide goes to the first, and "prev" on the first goes to the last
-  if (n >= slides.length) {
+  if (n >= $slides.length) {
     n = 0;
   }
   if (n < 0) {
-    n = slides.length - 1;
+    n = $slides.length - 1;
   }
   slideIndex = n;
 
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-    thumbs[i].classList.remove("active");
-  }
+  // for (let i = 0; i < slides.length; i++) {
+  //   slides[i].style.display = "none";
+  //   thumbs[i].classList.remove("active");
+  // }
 
-  slides[slideIndex].style.display = "block";
-  thumbs[slideIndex].classList.add("active");
-  counter.textContent = (slideIndex + 1) + " / " + slides.length;
+  // jQuery methods act on every matched element, so the loop isn't needed
+  $slides.hide();
+  $thumbs.removeClass("active");
+
+  // slides[slideIndex].style.display = "block";
+  // thumbs[slideIndex].classList.add("active");
+  // counter.textContent = (slideIndex + 1) + " / " + slides.length;
+
+  // .eq() picks the element at that position out of the matched set
+  $slides.eq(slideIndex).show();
+  $thumbs.eq(slideIndex).addClass("active");
+  $counter.text((slideIndex + 1) + " / " + $slides.length);
 }
 
 function nextSlide() {
